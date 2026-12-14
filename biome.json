@@ -1,5 +1,6 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+	"root": false,
+	"$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
