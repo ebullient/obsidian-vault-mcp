@@ -63,6 +63,19 @@ async function readNoteContent(
 }
 
 describe("MCPHandler.handleToolsCall argument validation", () => {
+    it("rejects read_note when its required path is missing", async () => {
+        const { handler } = makeHandler({
+            "notes/foo.md": "content",
+        });
+
+        const response = await callTool(handler, "read_note", {});
+
+        expect(response?.error).toEqual({
+            code: -32602,
+            message: 'Missing required argument "path" for tool "read_note"',
+        });
+    });
+
     it("succeeds for update_note called with only its declared arguments", async () => {
         const { handler } = makeHandler({
             "notes/foo.md": "old content",

@@ -114,6 +114,17 @@ export class MCPHandler {
                     `Unknown argument "${unknownKey}" for tool "${toolName}"`,
                 );
             }
+
+            const missingKey = tool.inputSchema.required?.find(
+                (key) => args[key] === undefined || args[key] === null,
+            );
+            if (missingKey) {
+                return this.createError(
+                    request.id,
+                    -32602,
+                    `Missing required argument "${missingKey}" for tool "${toolName}"`,
+                );
+            }
         }
 
         try {
