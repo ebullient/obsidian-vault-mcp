@@ -36,7 +36,7 @@
     "@typescript-eslint/parser": "^8.72.0",
     "auto-changelog": "^2.7.0",
     "esbuild": "^0.28.2",
-    "eslint-plugin-obsidianmd": "^0.4.2",
+    "eslint-plugin-obsidianmd": "^0.6.0",
     "happy-dom": "^21.0.4",
     "obsidian": "^1.13.1",
     "obsidian-test-mocks": "^8.1.0",
